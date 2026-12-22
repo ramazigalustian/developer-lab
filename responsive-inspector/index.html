@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect horizontal layout overflow in an interactive sample page.">
+  <title>Responsive Inspector · Developer Lab</title>
+  <script>try { if (localStorage.getItem("ri-theme") === "light") document.documentElement.dataset.theme = "light"; if (localStorage.getItem("ri-motion") === "off") document.documentElement.dataset.motion = "off"; } catch {}</script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<div class="ambient-field" aria-hidden="true"></div>
+<div class="space-scene" aria-hidden="true" inert>
+  <div class="space-nebula"></div>
+
+  <svg class="space-defs" width="0" height="0"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ri-hull" x1="0" x2="1" y1="0" y2="0">
+        <stop stop-color="#416f79"/>
+        <stop offset=".48" stop-color="#e1fffa"/>
+        <stop offset="1" stop-color="#457e88"/>
+      </linearGradient>
+
+      <linearGradient id="ri-plume" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#f3ffef"/>
+        <stop offset=".22" stop-color="#76ffe0"/>
+        <stop offset="1" stop-color="#21a4d5" stop-opacity="0"/>
+      </linearGradient>
+
+      <symbol id="ri-ship" viewBox="0 0 64 150">
+        <path d="M26 51Q18 71 32 148Q46 71 38 51Z"
+              fill="url(#ri-plume)" opacity=".8"/>
+        <path d="M29 51Q26 69 32 93Q38 69 35 51Z"
+              fill="#d5fff3" opacity=".88"/>
+        <path d="M22 30L12 57L26 48M42 30L52 57L38 48"
+              fill="#214d5a" stroke="#90f8ec"
+              stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M32 3Q13 23 25 52L39 52Q51 23 32 3Z"
+              fill="url(#ri-hull)" stroke="#c6fff4"
+              stroke-width="1.2"/>
+        <circle cx="32" cy="26" r="6"
+                fill="#123f50" stroke="#7bffe0"
+                stroke-width="2"/>
+        <path d="M26 51H38L37 57H27Z" fill="#b2fff0"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="space-lane space-left">
+    <div class="space-planet"></div>
+    <div class="space-moon"></div>
+    <div class="space-stars"></div>
+
+    <svg class="space-arcs" viewBox="0 0 220 900"
+         preserveAspectRatio="none">
+      <path class="space-orbit"
+            d="M245 5C-145 152 355 260 48 426S70 707 245 850"/>
+      <path class="space-orbit space-orbit-alt"
+            d="M234 35C-115 200 330 262 36 469S80 750 240 878"/>
+    </svg>
+
+    <div class="space-flight">
+      <svg class="space-rocket" viewBox="0 0 64 150">
+        <use href="#ri-ship"/>
+      </svg>
+    </div>
+
+    <div class="space-meteor"></div>
+    <div class="space-meteor space-meteor-alt"></div>
+  </div>
+
+  <div class="space-lane space-right">
+    <div class="space-planet"></div>
+    <div class="space-moon"></div>
+    <div class="space-stars"></div>
+
+    <svg class="space-arcs" viewBox="0 0 220 900"
+         preserveAspectRatio="none">
+      <path class="space-orbit"
+            d="M-25 55C365 200 -135 305 172 460S150 740 -25 890"/>
+      <path class="space-orbit space-orbit-alt"
+            d="M-14 85C335 245 -110 307 184 502S140 780 -20 910"/>
+    </svg>
+
+    <div class="space-flight">
+      <svg class="space-rocket" viewBox="0 0 64 150">
+        <use href="#ri-ship"/>
+      </svg>
+    </div>
+
+    <div class="space-meteor"></div>
+    <div class="space-meteor space-meteor-alt"></div>
+  </div>
+
+  <div class="space-horizon"></div>
+</div>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 12V4h8M20 4h8v8M28 20v8h-8M12 28H4v-8M10 16h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="eyebrow">DEVELOPER LAB / 01</p><h1>Responsive Inspector<span>.</span></h1></div></div>
+    <div class="header-actions"><span class="version">v0.6.0</span><button id="motion" type="button" aria-pressed="true">Motion: On</button><button id="theme" type="button" aria-pressed="false">Light theme</button></div>
+  </header>
+  <section class="controls panel" aria-label="Viewport controls">
+    <div class="control-head"><h2>Viewport</h2><span class="muted">Local sample · Viewport simulation</span></div>
+    <div class="presets" aria-label="Device presets">
+      <button data-width="320" data-height="568"><span>Compact phone</span><small>320 × 568</small></button>
+      <button data-width="390" data-height="844" aria-pressed="true"><span>Mobile phone</span><small>390 × 844</small></button>
+      <button data-width="768" data-height="1024"><span>Tablet</span><small>768 × 1024</small></button>
+      <button data-width="1024" data-height="768"><span>Laptop</span><small>1024 × 768</small></button>
+      <button data-width="1440" data-height="900"><span>Desktop</span><small>1440 × 900</small></button>
+    </div>
+    <div class="settings">
+      <div class="range-field"><label for="width">Width <output id="width-value">390 px</output></label><input id="width" type="range" min="280" max="1920" value="390" step="1"></div>
+      <div class="range-field"><label for="height">Height <output id="height-value">844 px</output></label><input id="height" type="range" min="280" max="1200" value="844" step="1"></div>
+      <div class="toggles"><label><input id="fault" type="checkbox" checked> Demo overflow</label><label><input id="highlight" type="checkbox" checked> Highlight issues</label></div>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel preview" aria-labelledby="preview-title">
+      <div class="panel-heading"><div><h2 id="preview-title">Device preview</h2><p class="muted" id="dimensions">390 × 844 · Fit</p></div><div class="view-actions"><button id="fit" aria-pressed="true">Fit</button><button id="actual" aria-pressed="false">1:1</button></div></div>
+      <div class="stage" id="stage" tabindex="0" aria-label="Scrollable device preview"><div class="stage-atmosphere" aria-hidden="true"><div class="orbit-field"></div><div class="stage-flash" id="stage-flash"></div></div><div class="canvas" id="canvas"><div class="device" id="device" data-kind="phone"><span class="device-camera" aria-hidden="true"></span><iframe id="frame" title="Demo page at selected viewport" src="./demo.html" sandbox="allow-same-origin"></iframe><span class="device-home" aria-hidden="true"></span><span id="scan-overlay" class="scan-overlay" aria-hidden="true"></span></div></div></div>
+      <div class="preview-footer"><span><i class="dot fault-dot"></i> Red outlines identify overflow</span><span id="scale">—</span></div>
+    </section>
+    <aside class="panel inspection" aria-labelledby="inspection-title">
+      <div class="panel-heading"><h2 id="inspection-title">Inspection</h2><button id="scan">Scan again</button></div>
+      <div class="status" id="status-box" data-state="loading"><span class="status-icon" id="status-icon" aria-hidden="true">…</span><div><strong id="status" role="status">Loading preview</strong><p id="status-detail" class="muted">Waiting for sample page.</p></div></div>
+      <div class="metrics"><div><span>Overflow</span><strong id="overflow">—</strong></div><div><span>Flagged elements</span><strong id="count">—</strong></div></div>
+      <dl class="measurements"><div><dt>Requested viewport</dt><dd id="requested">—</dd></div><div><dt>Available width</dt><dd id="viewport">—</dd></div><div><dt>Document width</dt><dd id="document-width">—</dd></div></dl>
+      <div class="findings-head"><h3>Findings</h3><span class="muted">Geometry check</span></div>
+      <ul id="results" class="results"></ul>
+      <div class="export-actions"><button id="copy" disabled>Copy JSON</button><button id="export" disabled>Export JSON</button></div>
+      <p class="feedback" id="feedback" role="status"></p>
+    </aside>
+  </div>
+  <footer><span>Local demo · Not a complete accessibility audit.</span><span>HTML / CSS / JavaScript</span></footer>
+</main>
+</body>
+</html>
